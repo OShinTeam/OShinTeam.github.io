@@ -1,0 +1,54 @@
+---
+import { sections } from '../data/sections';
+---
+
+<section
+  class="mx-auto flex min-h-[calc(100svh-4.75rem)] w-full max-w-5xl flex-col justify-between px-6 pt-14 pb-10 md:px-10 md:pt-20"
+>
+  <div class="max-w-2xl">
+    <p class="hero-fade text-xs tracking-[0.2em] text-neutral-400 uppercase">Open Source Team</p>
+
+    <h1
+      class="hero-fade hero-delay-1 mt-6 text-5xl font-semibold tracking-tight text-neutral-900 sm:text-6xl md:text-7xl"
+    >
+      OShinTeam
+    </h1>
+
+    <p class="hero-fade hero-delay-2 mt-6 text-base leading-relaxed text-neutral-500 sm:text-lg">
+      我们是一支开源团队，专注于把想法打磨成可用的作品。这里展示我们的项目与成员，记录发展历程，也发布团队博客。
+    </p>
+
+    <div class="hero-fade hero-delay-3 mt-10 flex flex-wrap items-center gap-4">
+      <a
+        href="/projects"
+        class="inline-flex h-11 items-center rounded-full bg-neutral-900 px-6 text-sm text-white transition-colors duration-200 ease-out hover:bg-neutral-700"
+      >
+        查看项目
+      </a>
+      <a
+        href="/blog"
+        class="inline-flex h-11 items-center rounded-full border border-neutral-300 px-6 text-sm text-neutral-900 transition-colors duration-200 ease-out hover:border-neutral-900"
+      >
+        阅读博客
+      </a>
+    </div>
+  </div>
+
+  <ul
+    class="hero-fade hero-delay-3 mt-16 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-neutral-200 pt-8 sm:grid-cols-4"
+  >
+    {
+      sections.map((section) => (
+        <li>
+          <a href={section.href} class="group block">
+            <span class="text-xs text-neutral-400">{section.index}</span>
+            <span class="mt-2 block text-sm font-medium text-neutral-900 transition-colors duration-200 ease-out group-hover:text-neutral-500">
+              {section.label}
+            </span>
+            <span class="mt-1 block text-xs text-neutral-500">{section.description}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>

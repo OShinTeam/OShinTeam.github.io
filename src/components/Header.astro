@@ -1,0 +1,80 @@
+---
+import { sections } from '../data/sections';
+
+const navItems = [{ label: '首页', href: '/' }, ...sections.map(({ label, href }) => ({ label, href }))];
+
+// 去掉结尾斜杠再比较，/projects 与 /projects/ 视为同一地址
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+---
+
+<header transition:persist class="w-full border-b border-neutral-100">
+  <div
+    class="mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-10"
+  >
+    <a
+      href="/"
+      aria-label="OShinTeam 首页"
+      class="inline-flex w-fit items-center gap-2.5 text-base font-medium tracking-tight text-neutral-900 transition-colors duration-200 ease-out hover:text-neutral-500"
+    >
+      <span class="inline-block size-2 rounded-full bg-neutral-900" aria-hidden="true"></span>
+      OShinTeam
+    </a>
+
+    <nav aria-label="主导航">
+      <ul class="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-neutral-500">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-href={item.href}
+                aria-current={item.href === currentPath ? 'page' : undefined}
+                class="transition-colors duration-200 ease-out hover:text-neutral-900 aria-[current=page]:text-neutral-900 aria-[current=page]:underline aria-[current=page]:decoration-neutral-900 aria-[current=page]:underline-offset-8"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="https://github.com/OShinTeam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 transition-colors duration-200 ease-out hover:text-neutral-900"
+          >
+            GitHub
+            <svg
+              class="size-3"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 8.5 8.5 3.5" />
+              <path d="M4 3.5h4.5V8" />
+            </svg>
+            <span class="sr-only">（在新窗口打开）</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    // 导航在页面切换时保持不动（transition:persist），高亮需要跟随新地址更新
+    document.addEventListener('astro:after-swap', () => {
+      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      document.querySelectorAll<HTMLElement>('[data-nav-href]').forEach((link) => {
+        if (link.dataset.navHref === path) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    });
+  </script>
+</header>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { getSection } from '../data/sections';
+
+const section = getSection('/members');
+---
+
+<BaseLayout title={`${section.label} — OShinTeam`} description={`${section.label}：${section.description}。`}>
+  <Section section={section}>
+    <p class="text-sm text-neutral-400">「{section.label}」板块的内容待补充。</p>
+  </Section>
+</BaseLayout>
