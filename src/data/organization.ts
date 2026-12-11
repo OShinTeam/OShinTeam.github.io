@@ -46,7 +46,7 @@ export const members: OrganizationMember[] = [
     url: 'https://github.com/mogumc',
     blog: 'https://blog.moguq.top/',
     bio: '咕噜咕噜 :> Not PM',
-    avatarUrl: 'https://avatars.githubusercontent.com/u/67809394?v=4',
+    avatarUrl: 'https://pic.moguq.top/images/avatar.67809394.webp',
     role: 'Owner',
   },
   {
