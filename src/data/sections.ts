@@ -9,8 +9,7 @@ export interface SiteSection {
 
 export const sections: SiteSection[] = [
   { href: '/projects', label: '项目', description: '开源项目与作品' },
-  { href: '/members', label: '成员', description: '团队成员与贡献者' },
-  { href: '/timeline', label: '发展历程', description: '重要节点与记录' },
+  { href: '/about', label: '关于我们', description: '团队成员与组织发展' },
   { href: '/blog', label: '博客', description: '技术文章与动态' },
 ];
 

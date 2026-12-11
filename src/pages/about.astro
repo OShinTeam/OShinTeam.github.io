@@ -3,8 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { getSection } from '../data/sections';
 import { members } from '../data/organization';
+import { milestones } from '../data/milestones';
 
-const section = getSection('/members');
+const section = getSection('/about');
 
 // Owner 排在前面，其余保持数据里的顺序
 const sortedMembers = [...members].sort(
@@ -109,5 +110,37 @@ const sortedMembers = [...members].sort(
         <p class="mt-6 text-sm text-neutral-400">没有公开的成员。</p>
       )
     }
+
+    <div class="mt-14 border-t border-neutral-200 pt-10">
+      <h2 class="text-xs tracking-[0.2em] text-neutral-400 uppercase">发展历程</h2>
+
+      {
+        milestones.length > 0 ? (
+          <ol class="mt-6">
+            {milestones.map((milestone) => (
+              <li class="relative border-l border-neutral-200 pb-8 pl-6 last:pb-0">
+                <span
+                  class="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-neutral-900"
+                  aria-hidden="true"
+                />
+                <time class="text-xs tabular-nums text-neutral-400" datetime={milestone.date}>
+                  {milestone.date.replace('-', '.')}
+                </time>
+                <h3 class="mt-1 text-base font-medium tracking-tight text-neutral-900">
+                  {milestone.title}
+                </h3>
+                {milestone.description && (
+                  <p class="mt-1.5 text-sm leading-relaxed text-neutral-500">
+                    {milestone.description}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="mt-6 text-sm text-neutral-400">「发展历程」板块的内容待补充。</p>
+        )
+      }
+    </div>
   </Section>
 </BaseLayout>
