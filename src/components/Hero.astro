@@ -1,12 +1,29 @@
 ---
 import { sections } from '../data/sections';
+import { members, organization, totalStars } from '../data/organization';
+
+const stats = [
+  { label: '公开仓库', value: String(organization.publicRepos) },
+  { label: 'Stars', value: String(totalStars), live: true },
+  { label: '公开成员', value: String(members.length) },
+  { label: '始于', value: organization.createdAt.slice(0, 4) },
+];
+
+const principles = [
+  { icon: '🔌', title: '插件化架构', description: '按需选择的可插拔架构' },
+  { icon: '🌐', title: '多功能支持', description: '一个底座互联万物' },
+  { icon: '💻', title: '原生体验', description: '依赖复用跨平台支持' },
+  { icon: '🤖', title: 'AI 赋能', description: '自然语言取代复杂界面' },
+];
 ---
 
 <section
   class="mx-auto flex min-h-[calc(100svh-4.75rem)] w-full max-w-5xl flex-col justify-between px-6 pt-14 pb-10 md:px-10 md:pt-20"
 >
   <div class="max-w-2xl">
-    <p class="hero-fade text-xs tracking-[0.2em] text-neutral-400 uppercase">Open Source Team</p>
+    <p class="hero-fade text-xs tracking-[0.2em] text-neutral-400 uppercase">
+      Open Source Team · {organization.location}
+    </p>
 
     <h1
       class="hero-fade hero-delay-1 mt-6 text-5xl font-semibold tracking-tight text-neutral-900 sm:text-6xl md:text-7xl"
@@ -14,9 +31,26 @@ import { sections } from '../data/sections';
       OShinTeam
     </h1>
 
-    <p class="hero-fade hero-delay-2 mt-6 text-base leading-relaxed text-neutral-500 sm:text-lg">
-      我们是一支开源团队，专注于把想法打磨成可用的作品。这里展示我们的项目与成员，记录发展历程，也发布团队博客。
+    <p class="hero-fade hero-delay-2 mt-6 text-lg leading-relaxed text-neutral-700 sm:text-xl">
+      OShinTeam 是一个专注于功能聚合、代码解耦的开源组织，致力于打造下一代桌面客户端程序范式。
     </p>
+
+    <div class="hero-fade hero-delay-2 mt-8">
+      <p class="text-xs tracking-[0.2em] text-neutral-400">我们的核心理念：</p>
+      <ul class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+        {
+          principles.map((item) => (
+            <li class="flex items-start gap-2">
+              <span aria-hidden="true">{item.icon}</span>
+              <span class="leading-relaxed">
+                <span class="font-medium text-neutral-900">{item.title}</span>
+                <span class="text-neutral-500"> - {item.description}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
     <div class="hero-fade hero-delay-3 mt-10 flex flex-wrap items-center gap-4">
       <a
@@ -34,21 +68,34 @@ import { sections } from '../data/sections';
     </div>
   </div>
 
-  <ul
-    class="hero-fade hero-delay-3 mt-16 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-neutral-200 pt-8 sm:grid-cols-4"
-  >
-    {
-      sections.map((section) => (
-        <li>
-          <a href={section.href} class="group block">
-            <span class="text-xs text-neutral-400">{section.index}</span>
-            <span class="mt-2 block text-sm font-medium text-neutral-900 transition-colors duration-200 ease-out group-hover:text-neutral-500">
-              {section.label}
-            </span>
-            <span class="mt-1 block text-xs text-neutral-500">{section.description}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="hero-fade hero-delay-3 mt-16">
+    <dl class="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-neutral-200 pt-8 sm:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div>
+            <dt class="text-xs text-neutral-400">{stat.label}</dt>
+            <dd class="mt-2 text-2xl font-semibold tracking-tight text-neutral-900">
+              {stat.live ? <span data-org-stars>{stat.value}</span> : stat.value}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+      {
+        sections.map((section) => (
+          <li>
+            <a href={section.href} class="group block">
+              <span class="text-xs text-neutral-400">{section.index}</span>
+              <span class="mt-2 block text-sm font-medium text-neutral-900 transition-colors duration-200 ease-out group-hover:text-neutral-500">
+                {section.label}
+              </span>
+              <span class="mt-1 block text-xs text-neutral-500">{section.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>

@@ -1,0 +1,60 @@
+---
+import { organization } from '../data/organization';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-neutral-200">
+  <div class="mx-auto w-full max-w-5xl px-6 py-12 md:px-10">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs tracking-[0.2em] text-neutral-400">联系我们</p>
+        <a
+          href={`mailto:${organization.email}`}
+          class="mt-3 inline-block text-xl font-medium tracking-tight text-neutral-900 transition-colors duration-200 ease-out hover:text-neutral-500 sm:text-2xl"
+        >
+          {organization.email}
+        </a>
+      </div>
+
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-neutral-500">
+        <li>
+          <a
+            href={organization.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 transition-colors duration-200 ease-out hover:text-neutral-900"
+          >
+            GitHub
+            <svg
+              class="size-3"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3.5 8.5 8.5 3.5" />
+              <path d="M4 3.5h4.5V8" />
+            </svg>
+            <span class="sr-only">（在新窗口打开）</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <p class="mt-10 text-xs text-neutral-400">
+      © {year}{' '}
+      <a
+        href={organization.website}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors duration-200 ease-out hover:text-neutral-900"
+      >
+        OShinTeam<span class="sr-only">（在新窗口打开）</span>
+      </a>
+    </p>
+  </div>
+</footer>
