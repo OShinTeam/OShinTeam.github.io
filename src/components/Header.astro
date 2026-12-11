@@ -3,8 +3,8 @@ import { sections } from '../data/sections';
 
 const navItems = [{ label: '首页', href: '/' }, ...sections.map(({ label, href }) => ({ label, href }))];
 
-// 去掉结尾斜杠再比较，/projects 与 /projects/ 视为同一地址
-const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+// 构建时 pathname 可能是 /projects.html，比较前统一去掉 .html 和结尾斜杠
+const currentPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 ---
 
 <header
@@ -83,7 +83,16 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
     function updateNav(animate: boolean) {
       if (!nav || !bar) return;
 
-      const path = window.location.pathname.replace(/\/+$/, '') || '/';
+      // 404 页面没有对应的导航项，任何菜单都不高亮
+      if (document.querySelector('[data-page="404"]')) {
+        nav.querySelectorAll<HTMLElement>('[data-nav-href]').forEach((link) => {
+          link.removeAttribute('aria-current');
+        });
+        bar.classList.remove('is-visible');
+        return;
+      }
+
+      const path = window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
       let active: HTMLElement | null = null;
 
       nav.querySelectorAll<HTMLElement>('[data-nav-href]').forEach((link) => {

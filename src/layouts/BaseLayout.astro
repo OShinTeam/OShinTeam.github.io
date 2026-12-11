@@ -16,7 +16,9 @@ const {
   showIntro = false,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+// 扁平文件构建时 Astro.url.pathname 会带 .html，规范链接统一为不带后缀、不带结尾斜杠的站内地址
+const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+const canonicalURL = new URL(canonicalPath, Astro.site ?? Astro.url);
 ---
 
 <!doctype html>
