@@ -67,8 +67,7 @@
 }
 
 /*
- * 首次进入站点时的品牌入场：
- * O → Open Source → O → OShin → OShinTeam，结束后整层淡出。
+ * 首页首屏：O → OShinTeam，加载完成后提示下滑进入。
  * 动画节奏由 BaseLayout 里的脚本控制。
  */
 .intro {
@@ -77,67 +76,337 @@
   z-index: 100;
   display: grid;
   place-items: center;
-  background-color: #ffffff;
+  background-color: #fbfbfa;
+  /* 极淡的蓝色光晕 + 细点阵，避免大面积纯白 */
+  background-image:
+    radial-gradient(ellipse 60% 50% at 50% 44%, rgba(47, 91, 255, 0.12), transparent 70%),
+    radial-gradient(rgba(23, 23, 23, 0.05) 1px, transparent 1px);
+  background-repeat: no-repeat, repeat;
+  background-size: auto, 26px 26px;
   transition:
-    opacity 450ms ease,
-    visibility 450ms;
+    transform 900ms cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 900ms;
+}
+
+.intro.is-leaving {
+  transform: translateY(-100%);
+  pointer-events: none;
 }
 
 .intro.is-done {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+}
+
+/* 站内路由切换后，避免入场层再次出现 */
+html.intro-played .intro {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(2rem, 7vw, 4.5rem);
 }
 
 .intro-mark {
+  position: relative;
   display: flex;
   align-items: baseline;
-  font-size: clamp(2.5rem, 8vw, 5rem);
+  padding-bottom: 0.14em;
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.1;
   color: #171717;
   white-space: nowrap;
+}
+
+/* 每个字母一个遮罩，从下往上错峰浮出 */
+.intro-letter {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.intro-letter > span {
+  display: inline-block;
   opacity: 0;
-  transform: translateY(10px) scale(0.98);
+  transform: translateY(110%);
+  filter: blur(4px);
+}
+
+.intro-mark.is-visible .intro-letter > span {
+  animation: intro-letter-in 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* 用变量控制延迟，避免被 animation 简写重置为 0 */
+  animation-delay: var(--d, 0ms);
+}
+
+.intro-letter:nth-child(1) {
+  --d: 0ms;
+}
+
+.intro-letter:nth-child(2) {
+  --d: 175ms;
+}
+
+.intro-letter:nth-child(3) {
+  --d: 335ms;
+}
+
+.intro-letter:nth-child(4) {
+  --d: 480ms;
+}
+
+.intro-letter:nth-child(5) {
+  --d: 610ms;
+}
+
+.intro-letter:nth-child(6) {
+  --d: 725ms;
+}
+
+.intro-letter:nth-child(7) {
+  --d: 825ms;
+}
+
+.intro-letter:nth-child(8) {
+  --d: 910ms;
+}
+
+.intro-letter:nth-child(9) {
+  --d: 980ms;
+}
+
+@keyframes intro-letter-in {
+  0% {
+    opacity: 0;
+    transform: translateY(110%);
+    filter: blur(4px);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* 文字下方随宽度伸展的细线 */
+.intro-mark::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(47, 91, 255, 0.45), transparent);
+  opacity: 0;
+  transform: scaleX(0.4);
   transition:
-    opacity 400ms ease,
-    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 200ms ease 1080ms,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms;
 }
 
-.intro-mark.is-visible {
+.intro-mark.is-visible::after {
   opacity: 1;
-  transform: none;
+  transform: scaleX(1);
 }
 
-.intro-reveal {
-  display: inline-grid;
-  grid-template-columns: 0fr;
-  overflow: hidden;
-  transition: grid-template-columns 500ms cubic-bezier(0.22, 1, 0.36, 1);
+.intro.is-ready .intro-loader {
+  display: none;
 }
 
-.intro-reveal > span {
-  min-width: 0;
-  overflow: hidden;
+/* 加载完成后，波浪点换成“下滑”提示 */
+.intro-scroll {
+  position: absolute;
+  top: calc(100% + 22px);
+  left: 50%;
+  color: #2f5bff;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 300ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 300ms;
+}
+
+.intro.is-ready .intro-scroll {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.intro-scroll-arrow {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  animation: intro-scroll-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes intro-scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0) rotate(45deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(45deg);
+  }
+}
+
+/* 入场层底部的版权签名 */
+.intro-foot {
+  position: absolute;
+  bottom: clamp(1.5rem, 6vh, 3rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #a3a3a3;
   white-space: nowrap;
+  opacity: 0;
+  animation: intro-foot-in 700ms ease 400ms forwards;
 }
 
-.intro-reveal.is-open {
-  grid-template-columns: 1fr;
+@keyframes intro-foot-in {
+  to {
+    opacity: 1;
+  }
 }
 
-/* Team 用轻微回弹的缓动，像被挤进来 */
-.intro-team {
-  transition-duration: 500ms;
-  transition-timing-function: cubic-bezier(0.34, 1.4, 0.64, 1);
+/* 页面还没加载完时，用波浪点提示加载中 */
+.intro-loader {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms ease,
+    visibility 300ms;
+}
+
+.intro.is-loading .intro-loader {
+  opacity: 1;
+  visibility: visible;
+}
+
+.intro-loader span {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #a3a3a3;
+}
+
+/* 加载中的波浪点 */
+.intro.is-loading .intro-loader span {
+  animation: intro-wave 900ms ease-in-out infinite;
+}
+
+.intro-loader span:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.intro-loader span:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.intro-loader span:nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.intro-loader span:nth-child(5) {
+  animation-delay: 400ms;
+}
+
+@keyframes intro-wave {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
 }
 
 html.intro-playing {
   overflow: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .intro {
-    display: none;
+/* 站内页面切换：旧页面直接消失，只让新页面淡入 */
+:root::view-transition-old(root) {
+  animation: none !important;
+  opacity: 0;
+}
+
+:root::view-transition-new(root) {
+  animation: page-fade-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
   }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 固定名称，避免不同页面的 Astro scope 不一致时导航失去 view-transition-name */
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* 导航当前项底部的横条：切换页面时平滑滑动 */
+.nav-underline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background-color: #171717;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.nav-underline.is-visible {
+  opacity: 1;
+}
+
+.nav-underline.no-transition {
+  transition: none;
+}
+
+/* 顶部导航在页面切换时保持静止，不跟着淡入淡出 */
+:root::view-transition-old(site-header) {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+:root::view-transition-new(site-header),
+:root::view-transition-group(site-header) {
+  animation: none !important;
+}
+
+/* 盖住底下的实时导航，避免快照和实时横条同时出现 */
+:root::view-transition-group(site-header) {
+  background-color: #fff;
 }

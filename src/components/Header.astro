@@ -9,7 +9,8 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 <header
   transition:persist
-  class="sticky top-0 z-50 w-full border-b border-neutral-200/60 bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60"
+  transition:name="site-header"
+  class="site-header sticky top-0 z-50 w-full border-b border-neutral-200/60 bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60"
 >
   <div
     class="mx-auto flex w-full max-w-5xl flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:justify-between md:px-10"
@@ -29,7 +30,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
       OShinTeam
     </a>
 
-    <nav aria-label="主导航">
+    <nav aria-label="主导航" class="relative">
       <ul class="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-neutral-500">
         {
           navItems.map((item) => (
@@ -38,7 +39,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
                 href={item.href}
                 data-nav-href={item.href}
                 aria-current={item.href === currentPath ? 'page' : undefined}
-                class="transition-colors duration-200 ease-out hover:text-neutral-900 aria-[current=page]:text-neutral-900 aria-[current=page]:underline aria-[current=page]:decoration-neutral-900 aria-[current=page]:underline-offset-8"
+                class="transition-colors duration-200 ease-out hover:text-neutral-900 aria-[current=page]:text-neutral-900"
               >
                 {item.label}
               </a>
@@ -70,20 +71,51 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
           </a>
         </li>
       </ul>
+      <span class="nav-underline" aria-hidden="true"></span>
     </nav>
   </div>
 
   <script>
-    // 导航在页面切换时保持不动（transition:persist），高亮需要跟随新地址更新
-    document.addEventListener('astro:after-swap', () => {
+    const nav = document.querySelector<HTMLElement>('[aria-label="主导航"]');
+    const bar = nav?.querySelector<HTMLElement>('.nav-underline');
+
+    // 更新当前项，并把底部横条平滑移到它下面
+    function updateNav(animate: boolean) {
+      if (!nav || !bar) return;
+
       const path = window.location.pathname.replace(/\/+$/, '') || '/';
-      document.querySelectorAll<HTMLElement>('[data-nav-href]').forEach((link) => {
+      let active: HTMLElement | null = null;
+
+      nav.querySelectorAll<HTMLElement>('[data-nav-href]').forEach((link) => {
         if (link.dataset.navHref === path) {
           link.setAttribute('aria-current', 'page');
+          active = link;
         } else {
           link.removeAttribute('aria-current');
         }
       });
-    });
+
+      if (!active) {
+        bar.classList.remove('is-visible');
+        return;
+      }
+
+      if (!animate) bar.classList.add('no-transition');
+
+      const navRect = nav.getBoundingClientRect();
+      const linkRect = active.getBoundingClientRect();
+      bar.style.width = `${linkRect.width}px`;
+      bar.style.transform = `translate(${linkRect.left - navRect.left}px, ${linkRect.bottom - navRect.top + 6}px)`;
+      bar.classList.add('is-visible');
+
+      if (!animate) {
+        requestAnimationFrame(() => bar.classList.remove('no-transition'));
+      }
+    }
+
+    updateNav(false);
+    window.addEventListener('resize', () => updateNav(false));
+    // 等页面切换的淡入结束再移动横条，避免和淡入叠在一起
+    document.addEventListener('astro:page-load', () => updateNav(true));
   </script>
 </header>

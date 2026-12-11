@@ -11,12 +11,20 @@ const { section } = Astro.props;
 <section
   class="mx-auto flex min-h-[calc(100svh-4.75rem)] w-full max-w-5xl flex-col px-6 pt-14 pb-10 md:px-10 md:pt-20"
 >
-  <header class="max-w-2xl">
-    <p class="text-xs tracking-[0.2em] text-neutral-400 uppercase">{section.index}</p>
-    <h1 class="mt-6 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
-      {section.label}
-    </h1>
-    <p class="mt-4 text-base leading-relaxed text-neutral-500 sm:text-lg">{section.description}</p>
+  <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div class="max-w-2xl">
+      <h1 class="text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
+        {section.label}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-neutral-500 sm:text-lg">{section.description}</p>
+    </div>
+    {
+      Astro.slots.has('actions') && (
+        <div class="shrink-0">
+          <slot name="actions" />
+        </div>
+      )
+    }
   </header>
 
   <div class="mt-12 border-t border-neutral-200 pt-8">

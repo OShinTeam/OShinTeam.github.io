@@ -15,19 +15,17 @@ const languageColors: Record<string, string> = {
 
 <BaseLayout title={`${section.label} — OShinTeam`} description={`${section.label}：${section.description}。`}>
   <Section section={section}>
-    <div class="flex flex-wrap items-baseline justify-between gap-4">
-      <p class="text-sm text-neutral-500">来自 GitHub 组织的公开项目，按 Star 数与最近更新排序。</p>
-      <a
-        href={`${organization.url}?tab=repositories`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm text-neutral-500 transition-colors duration-200 ease-out hover:text-neutral-900"
-      >
-        在 GitHub 查看全部<span class="sr-only">（在新窗口打开）</span>
-      </a>
-    </div>
+    <a
+      slot="actions"
+      href={`${organization.url}?tab=repositories`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-sm text-neutral-500 transition-colors duration-200 ease-out hover:text-neutral-900"
+    >
+      在 GitHub 查看全部<span class="sr-only">（在新窗口打开）</span>
+    </a>
 
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+    <ul class="grid gap-4 sm:grid-cols-2">
       {
         repositories.map((repo) => (
           <li>
@@ -84,7 +82,5 @@ const languageColors: Record<string, string> = {
         ))
       }
     </ul>
-
-    <p class="mt-6 text-xs text-neutral-400">Star 数会在页面加载时自动从 GitHub 刷新。</p>
   </Section>
 </BaseLayout>
