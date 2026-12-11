@@ -51,7 +51,7 @@ export const members: OrganizationMember[] = [
     login: 'WenqiOfficial',
     name: 'Chang Lee',
     url: 'https://github.com/WenqiOfficial',
-    blog: 'https://wenqi.dev/',
+    blog: 'https://blog.wenqi.icu/',
     bio: 'Exploring the vast ocean of programming. Full stack developer.',
     avatarUrl: 'https://avatars.githubusercontent.com/u/67701681?v=4',
     role: 'Member',
@@ -62,7 +62,7 @@ export const members: OrganizationMember[] = [
     url: 'https://github.com/LunaticBaka9',
     blog: 'https://lunaticbaka9.github.io/LunaticBaka9/',
     bio: 'Meow',
-    avatarUrl: 'https://avatars.githubusercontent.com/u/67701681?v=4',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/108184067?v=4',
     role: 'Member',
   },
 ];

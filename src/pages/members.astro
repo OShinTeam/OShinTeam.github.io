@@ -2,12 +2,112 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { getSection } from '../data/sections';
+import { members } from '../data/organization';
 
 const section = getSection('/members');
+
+// Owner 排在前面，其余保持数据里的顺序
+const sortedMembers = [...members].sort(
+  (a, b) => Number(b.role === 'Owner') - Number(a.role === 'Owner'),
+);
 ---
 
 <BaseLayout title={`${section.label} — OShinTeam`} description={`${section.label}：${section.description}。`}>
   <Section section={section}>
-    <p class="text-sm text-neutral-400">「{section.label}」板块的内容待补充。</p>
+    <h2 class="text-xs tracking-[0.2em] text-neutral-400 uppercase">公开成员</h2>
+
+    {
+      sortedMembers.length > 0 ? (
+        <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {sortedMembers.map((member) => (
+            <li>
+              <article class="group flex h-full flex-col rounded-2xl border border-neutral-200 p-6 transition-colors duration-200 ease-out hover:border-neutral-400">
+                <div class="flex items-center gap-4">
+                  <img
+                    src={member.avatarUrl}
+                    alt=""
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    class="size-14 shrink-0 rounded-full border border-neutral-200 object-cover"
+                  />
+                  <div class="min-w-0">
+                    <h3 class="truncate text-base font-medium tracking-tight text-neutral-900">
+                      {member.name || member.login}
+                    </h3>
+                    <p class="mt-0.5 truncate text-xs text-neutral-400">@{member.login}</p>
+                  </div>
+                  <span
+                    class={`ml-auto shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] ${
+                      member.role === 'Owner'
+                        ? 'border-neutral-900 bg-neutral-900 text-white'
+                        : 'border-neutral-200 text-neutral-500'
+                    }`}
+                  >
+                    {member.role}
+                  </span>
+                </div>
+
+                <p class="mt-4 line-clamp-3 text-sm leading-relaxed text-neutral-500">
+                  {member.bio || '暂无简介'}
+                </p>
+
+                <div class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-6 text-sm">
+                  <a
+                    href={member.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-neutral-500 transition-colors duration-200 ease-out hover:text-neutral-900"
+                  >
+                    GitHub
+                    <svg
+                      class="size-3"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3.5 8.5 8.5 3.5" />
+                      <path d="M4 3.5h4.5V8" />
+                    </svg>
+                    <span class="sr-only">（在新窗口打开）</span>
+                  </a>
+
+                  {member.blog && (
+                    <a
+                      href={member.blog}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 text-neutral-500 transition-colors duration-200 ease-out hover:text-neutral-900"
+                    >
+                      博客
+                      <svg
+                        class="size-3"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3.5 8.5 8.5 3.5" />
+                        <path d="M4 3.5h4.5V8" />
+                      </svg>
+                      <span class="sr-only">（在新窗口打开）</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-6 text-sm text-neutral-400">没有公开的成员。</p>
+      )
+    }
   </Section>
 </BaseLayout>
