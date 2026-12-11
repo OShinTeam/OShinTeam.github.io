@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="桌面客户端界面示意图">
+  <rect width="800" height="450" fill="#f4f1ea" />
+   <g fill="none" stroke="#1f1f1f" stroke-width="1.5">
+    <line x1="110" y1="225" x2="690" y2="225" />
+    <circle cx="200" cy="225" r="7" fill="#f4f1ea" />
+    <circle cx="360" cy="225" r="7" fill="#dbe6ff" />
+    <circle cx="520" cy="225" r="7" fill="#dbe6ff" />
+    <circle cx="660" cy="225" r="7" fill="#2f5bff" />
+    <line x1="200" y1="195" x2="200" y2="255" stroke-dasharray="3 6" />
+    <line x1="360" y1="183" x2="360" y2="267" stroke-dasharray="3 6" />
+    <line x1="520" y1="195" x2="520" y2="255" stroke-dasharray="3 6" />
+    <line x1="660" y1="183" x2="660" y2="267" stroke-dasharray="3 6" />
+  </g>
+</svg>
