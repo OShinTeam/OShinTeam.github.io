@@ -83,7 +83,7 @@ export const repositories: Repository[] = [
     name: 'MGL',
     description: 'Muilt Game Launcher - 一站式游戏启动器',
     url: 'https://github.com/OShinTeam/MGL',
-    language: 'Vue',
+    language: 'Go',
     stars: 3,
     updatedAt: '2026-05-17',
   },
