@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import { sections } from '../data/sections';
 ---
 
 <BaseLayout title="OShinTeam — 开源团队" showIntro>
@@ -16,4 +17,47 @@ import Hero from '../components/Hero.astro';
     />
   </div>
   <Hero />
+
+  <section class="mx-auto w-full max-w-5xl px-6 pt-20 pb-16 md:px-10">
+    <h2 class="text-xs tracking-[0.2em] text-neutral-400 uppercase">探索</h2>
+
+    <ul class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {
+        sections.map((section, index) => (
+          <li>
+            <a
+              href={section.href}
+              class="group flex h-full flex-col rounded-xl border border-neutral-200 p-5 transition-colors duration-200 ease-out hover:border-neutral-400"
+            >
+              <div class="flex items-start justify-between">
+                <span class="text-xs tabular-nums text-neutral-300 transition-colors duration-200 ease-out group-hover:text-neutral-500">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <svg
+                  class="size-3.5 text-neutral-300 transition-all duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-900"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 10 10 4" />
+                  <path d="M5 4h5v5" />
+                </svg>
+              </div>
+
+              <span class="mt-6 block text-sm font-medium tracking-tight text-neutral-900">
+                {section.label}
+              </span>
+              <span class="mt-1 block text-xs leading-relaxed text-neutral-500">
+                {section.description}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </BaseLayout>

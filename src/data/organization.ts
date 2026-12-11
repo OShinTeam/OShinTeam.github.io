@@ -30,6 +30,8 @@ export const organization = {
   url: 'https://github.com/OShinTeam',
   website: 'https://oshin.team/',
   email: 'contact@oshin.team',
+  telegramChannel: 'https://t.me/OShinTeam',
+  telegramGroup: 'https://t.me/OShinTeam_Chat',
   location: 'China',
   createdAt: '2026-05-16',
   publicRepos: 14,
@@ -67,7 +69,7 @@ export const members: OrganizationMember[] = [
   },
 ];
 
-/** 组织公开项目（不含 .github 资料仓库），按 Star 数、最近更新排序 */
+/** 组织项目，按 Star 数、最近更新排序 */
 export const repositories: Repository[] = [
   {
     name: 'OShin',
@@ -102,14 +104,6 @@ export const repositories: Repository[] = [
     updatedAt: '2026-12-06',
   },
   {
-    name: 'BuddySwitchHub',
-    description: '',
-    url: 'https://github.com/OShinTeam/BuddySwitchHub',
-    language: null,
-    stars: 0,
-    updatedAt: '2026-10-17',
-  },
-  {
     name: 'KinhDesktop',
     description: 'KinhWeb 桌面客户端',
     url: 'https://github.com/OShinTeam/KinhDesktop',
@@ -127,14 +121,6 @@ export const repositories: Repository[] = [
     updatedAt: '2026-10-05',
   },
   {
-    name: 'MGL_Res',
-    description: 'MGL配置市场',
-    url: 'https://github.com/OShinTeam/MGL_Res',
-    language: null,
-    stars: 0,
-    updatedAt: '2026-09-04',
-  },
-  {
     name: 'OShinC',
     description:
       'Go 编写的Lua 脚本执行引擎，提供安全沙箱环境和权限控制，支持 CLI 和 FFI 接入',
@@ -142,30 +128,6 @@ export const repositories: Repository[] = [
     language: 'Go',
     stars: 0,
     updatedAt: '2026-08-22',
-  },
-  {
-    name: 'Chihaya',
-    description: 'Chihaya 是一款轻量级探针后端，基于Komari生态开发。',
-    url: 'https://github.com/OShinTeam/Chihaya',
-    language: null,
-    stars: 0,
-    updatedAt: '2026-07-29',
-  },
-  {
-    name: 'Chihaya-web',
-    description: '',
-    url: 'https://github.com/OShinTeam/Chihaya-web',
-    language: null,
-    stars: 0,
-    updatedAt: '2026-07-22',
-  },
-  {
-    name: 'OShinHub',
-    description: 'OShin 插件市场',
-    url: 'https://github.com/OShinTeam/OShinHub',
-    language: null,
-    stars: 0,
-    updatedAt: '2026-05-16',
   },
 ];
 

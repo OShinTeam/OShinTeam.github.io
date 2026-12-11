@@ -1,5 +1,4 @@
 ---
-import { sections } from '../data/sections';
 import { members, organization, totalStars } from '../data/organization';
 
 const stats = [
@@ -17,9 +16,7 @@ const principles = [
 ];
 ---
 
-<section
-  class="mx-auto flex min-h-[calc(100svh-4.75rem)] w-full max-w-5xl flex-col justify-between px-6 pt-14 pb-10 md:px-10 md:pt-20"
->
+<section class="mx-auto w-full max-w-5xl px-6 pt-14 pb-10 md:px-10 md:pt-20">
   <div class="max-w-2xl">
     <p class="hero-fade text-xs tracking-[0.2em] text-neutral-400 uppercase">
       Open Source Team · {organization.location}
@@ -68,7 +65,7 @@ const principles = [
     </div>
   </div>
 
-  <div class="hero-fade hero-delay-3 mt-16">
+  <div class="hero-fade hero-delay-3 mt-14">
     <dl class="grid grid-cols-2 gap-x-6 gap-y-6 border-t border-neutral-200 pt-8 sm:grid-cols-4">
       {
         stats.map((stat) => (
@@ -81,20 +78,5 @@ const principles = [
         ))
       }
     </dl>
-
-    <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
-      {
-        sections.map((section) => (
-          <li>
-            <a href={section.href} class="group block">
-              <span class="block text-sm font-medium text-neutral-900 transition-colors duration-200 ease-out group-hover:text-neutral-500">
-                {section.label}
-              </span>
-              <span class="mt-1 block text-xs text-neutral-500">{section.description}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </section>

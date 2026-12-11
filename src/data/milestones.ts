@@ -11,11 +11,11 @@ export const milestones: Milestone[] = [
   {
     date: '2026-12',
     title: '官网上线',
-    description: '官网仓库建立，开始搭建组织门户。',
+    description: '我们的官网正式上线',
   },
   {
     date: '2026-05',
     title: '组织成立',
-    description: 'OShinTeam 在 GitHub 成立，明确打造下一代桌面客户端的目标。',
+    description: 'OShinTeam 在 GitHub 成立。',
   },
 ];

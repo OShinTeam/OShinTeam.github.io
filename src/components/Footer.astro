@@ -2,6 +2,12 @@
 import { organization } from '../data/organization';
 
 const year = new Date().getFullYear();
+
+const links = [
+  { label: 'GitHub', href: organization.url },
+  { label: 'Telegram 频道', href: organization.telegramChannel },
+  { label: 'Telegram 群组', href: organization.telegramGroup },
+];
 ---
 
 <footer class="border-t border-neutral-200">
@@ -18,30 +24,34 @@ const year = new Date().getFullYear();
       </div>
 
       <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-neutral-500">
-        <li>
-          <a
-            href={organization.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 transition-colors duration-200 ease-out hover:text-neutral-900"
-          >
-            GitHub
-            <svg
-              class="size-3"
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3.5 8.5 8.5 3.5" />
-              <path d="M4 3.5h4.5V8" />
-            </svg>
-            <span class="sr-only">（在新窗口打开）</span>
-          </a>
-        </li>
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 transition-colors duration-200 ease-out hover:text-neutral-900"
+              >
+                {link.label}
+                <svg
+                  class="size-3"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3.5 8.5 8.5 3.5" />
+                  <path d="M4 3.5h4.5V8" />
+                </svg>
+                <span class="sr-only">（在新窗口打开）</span>
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
 

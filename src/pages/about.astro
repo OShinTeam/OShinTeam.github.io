@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { getSection } from '../data/sections';
-import { members } from '../data/organization';
+import { members, organization } from '../data/organization';
 import { milestones } from '../data/milestones';
 
 const section = getSection('/about');
@@ -141,6 +141,44 @@ const sortedMembers = [...members].sort(
           <p class="mt-6 text-sm text-neutral-400">「发展历程」板块的内容待补充。</p>
         )
       }
+    </div>
+    <div class="mt-14">
+      <div class="rounded-2xl bg-neutral-900 px-8 py-10 sm:px-10">
+        <p class="text-xs tracking-[0.2em] text-neutral-400 uppercase">加入我们</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          一起做点有趣的东西
+        </h2>
+        <p class="mt-3 max-w-xl text-sm leading-relaxed text-neutral-400">
+          无论你是开发者、设计师，还是单纯对项目感兴趣，都欢迎加入我们的社区：您可以群组里参与讨论，或通过频道获取最新动态。也可以通过邮件&nbsp;
+          <a
+            href={`mailto:${organization.email}`}
+            class="text-neutral-200 underline decoration-neutral-600 underline-offset-4 transition-colors duration-200 ease-out hover:text-white"
+          >
+            {organization.email}
+          </a>&nbsp;联系我们
+          。
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={organization.telegramGroup}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 items-center rounded-full bg-white px-5 text-sm text-neutral-900 transition-colors duration-200 ease-out hover:bg-neutral-200"
+          >
+            加入 Telegram 群组
+            <span class="sr-only">（在新窗口打开）</span>
+          </a>
+          <a
+            href={organization.telegramChannel}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 items-center rounded-full border border-neutral-700 px-5 text-sm text-white transition-colors duration-200 ease-out hover:border-neutral-400"
+          >
+            订阅 Telegram 频道
+            <span class="sr-only">（在新窗口打开）</span>
+          </a>
+        </div>
+      </div>
     </div>
   </Section>
 </BaseLayout>
