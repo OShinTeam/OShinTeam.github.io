@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 /**
@@ -44,6 +45,8 @@ export default defineConfig({
   // 站点正式域名，与 public/CNAME 保持一致。
   // 仓库是组织主页（OShinTeam.github.io）并使用自定义域名，所以不需要设置 base。
   site: 'https://oshin.team',
+  // 构建时根据 src/pages 下的页面自动生成 sitemap-index.xml 与 sitemap-0.xml
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss(), trailingSlash404Plugin()],
   },
