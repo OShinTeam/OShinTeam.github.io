@@ -2,12 +2,187 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { getSection } from '../data/sections';
+import { getCollection, type CollectionEntry } from 'astro:content';
 
 const section = getSection('/blog');
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+// 不足三篇时只展示最新的一篇；一篇都没有时隐藏「最近更新」
+const latest = posts.length >= 3 ? posts.slice(0, 3) : posts.slice(0, 1);
+const featured = latest[0];
+const sidePosts = latest.slice(1);
+
+// 分类按最新文章的出现顺序排列；未分类文章不属于任何分类
+const categories = [
+  ...new Set(
+    posts
+      .map((post) => post.data.category)
+      .filter((category): category is string => Boolean(category)),
+  ),
+];
+
+const formatDate = (date: Date) => date.toISOString().slice(0, 10);
+
+function getExcerpt(post: CollectionEntry<'blog'>) {
+  if (post.data.description) return post.data.description;
+
+  const text = (post.body ?? '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[#>*_`~[\]()-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return text.length > 90 ? `${text.slice(0, 90)}…` : text;
+}
 ---
 
 <BaseLayout title={`${section.label} — OShinTeam`} description={`${section.label}：${section.description}。`}>
   <Section section={section}>
-    <p class="text-sm text-neutral-400">「{section.label}」板块的内容待补充。</p>
+    {
+      featured && (
+        <section aria-labelledby="blog-latest">
+          <h2 id="blog-latest" class="text-xs tracking-[0.2em] text-neutral-400 uppercase">
+            最近更新
+          </h2>
+
+          <div class="mt-6 grid gap-6 md:grid-cols-3">
+            <a
+              href={`/blog/${featured.id}`}
+              class={`group flex flex-col overflow-hidden rounded-2xl border border-neutral-200 transition-colors duration-200 ease-out hover:border-neutral-400 ${
+                sidePosts.length > 0 ? 'md:col-span-2 md:row-span-2' : 'md:col-span-3'
+              }`}
+            >
+              <div class="aspect-[16/9] overflow-hidden bg-neutral-100">
+                {featured.data.cover ? (
+                  <img
+                    src={featured.data.cover}
+                    alt=""
+                    class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div class="blog-cover-placeholder size-full"></div>
+                )}
+              </div>
+              <div class="flex flex-1 flex-col p-6 sm:p-7">
+                <time class="text-xs tabular-nums text-neutral-400" datetime={formatDate(featured.data.date)}>
+                  {formatDate(featured.data.date)}
+                </time>
+                <h3 class="mt-3 text-xl font-medium tracking-tight text-neutral-900 sm:text-2xl">
+                  {featured.data.title}
+                </h3>
+                <p class="mt-3 line-clamp-2 max-w-xl text-sm leading-relaxed text-neutral-500">
+                  {getExcerpt(featured)}
+                </p>
+                <span class="mt-auto pt-6 text-xs text-neutral-400">{featured.data.author ?? 'OShinTeam'}</span>
+              </div>
+            </a>
+
+            {sidePosts.map((post) => (
+              <a
+                href={`/blog/${post.id}`}
+                class="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 transition-colors duration-200 ease-out hover:border-neutral-400"
+              >
+                <div class="aspect-[16/9] shrink-0 overflow-hidden bg-neutral-100">
+                  {post.data.cover ? (
+                    <img
+                      src={post.data.cover}
+                      alt=""
+                      class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div class="blog-cover-placeholder size-full"></div>
+                  )}
+                </div>
+                <div class="flex flex-1 flex-col p-5">
+                  <time class="text-xs tabular-nums text-neutral-400" datetime={formatDate(post.data.date)}>
+                    {formatDate(post.data.date)}
+                  </time>
+                  <h3 class="mt-2 text-base font-medium tracking-tight text-neutral-900">{post.data.title}</h3>
+                  <span class="mt-auto pt-4 text-xs text-neutral-400">{post.data.author ?? 'OShinTeam'}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section aria-labelledby="blog-all" class={featured ? 'mt-20' : ''}>
+      <h2 id="blog-all" class="text-xs tracking-[0.2em] text-neutral-400 uppercase">全部文章</h2>
+
+      <div class="mt-5 border-b border-neutral-200">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <button
+            type="button"
+            data-blog-filter="all"
+            aria-current="true"
+            class="-mb-px border-b-2 border-transparent pb-3 text-neutral-400 transition-colors duration-200 ease-out hover:text-neutral-900 aria-[current=true]:border-neutral-900 aria-[current=true]:text-neutral-900"
+          >
+            全部
+          </button>
+          {categories.map((category) => (
+            <button
+              type="button"
+              data-blog-filter={category}
+              class="-mb-px border-b-2 border-transparent pb-3 text-neutral-400 transition-colors duration-200 ease-out hover:text-neutral-900 aria-[current=true]:border-neutral-900 aria-[current=true]:text-neutral-900"
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {posts.length > 0 ? (
+        <ul class="divide-y divide-neutral-200 border-b border-neutral-200">
+          {posts.map((post) => (
+            <li data-blog-category={post.data.category ?? ''}>
+              <a
+                href={`/blog/${post.id}`}
+                class="group grid grid-cols-[5.5rem_1fr] items-baseline gap-x-4 gap-y-1 py-5 sm:grid-cols-[7rem_1fr_10rem]"
+              >
+                <time class="text-sm text-neutral-400 tabular-nums" datetime={formatDate(post.data.date)}>
+                  {formatDate(post.data.date)}
+                </time>
+                <span class="text-sm font-medium text-neutral-900 transition-colors duration-200 ease-out group-hover:text-neutral-500">
+                  {post.data.title}
+                </span>
+                <span class="col-start-2 text-xs text-neutral-400 sm:col-start-3 sm:text-right sm:text-sm">
+                  {post.data.author ?? 'OShinTeam'}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-8 text-sm text-neutral-400">还没有发布任何内容。</p>
+      )}
+    </section>
   </Section>
 </BaseLayout>
+
+<script>
+  // 分类筛选：只切换列表内容的显隐，不整页跳转
+  (() => {
+    if (window.__oshinBlogFilterBound) return;
+    window.__oshinBlogFilterBound = true;
+
+    document.addEventListener('click', (event) => {
+      const button = event.target instanceof Element ? event.target.closest('[data-blog-filter]') : null;
+      if (!button) return;
+
+      const filter = button.getAttribute('data-blog-filter');
+
+      document.querySelectorAll('[data-blog-filter]').forEach((item) => {
+        if (item === button) item.setAttribute('aria-current', 'true');
+        else item.removeAttribute('aria-current');
+      });
+
+      document.querySelectorAll('[data-blog-category]').forEach((row) => {
+        row.toggleAttribute('hidden', filter !== 'all' && row.getAttribute('data-blog-category') !== filter);
+      });
+    });
+  })();
+</script>

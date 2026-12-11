@@ -96,7 +96,9 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, ''
       let active: HTMLElement | null = null;
 
       nav.querySelectorAll<HTMLElement>('[data-nav-href]').forEach((link) => {
-        if (link.dataset.navHref === path) {
+        const href = link.dataset.navHref ?? '';
+        // 子页面（如 /blog/xxx）也算对应板块
+        if (path === href || (href !== '/' && path.startsWith(`${href}/`))) {
           link.setAttribute('aria-current', 'page');
           active = link;
         } else {

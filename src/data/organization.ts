@@ -16,8 +16,12 @@ export interface Repository {
 
 export interface OrganizationMember {
   login: string;
+  name: string;
   url: string;
+  blog: string;
+  bio: string;
   avatarUrl: string;
+  role: string;
 }
 
 export const organization = {
@@ -36,8 +40,30 @@ export const organization = {
 export const members: OrganizationMember[] = [
   {
     login: 'mogumc',
+    name: 'MoGuQAQ',
     url: 'https://github.com/mogumc',
+    blog: 'https://blog.moguq.top/',
+    bio: '咕噜咕噜 :> Not PM',
     avatarUrl: 'https://avatars.githubusercontent.com/u/67809394?v=4',
+    role: 'Owner',
+  },
+  {
+    login: 'WenqiOfficial',
+    name: 'Chang Lee',
+    url: 'https://github.com/WenqiOfficial',
+    blog: 'https://wenqi.dev/',
+    bio: 'Exploring the vast ocean of programming. Full stack developer.',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/67701681?v=4',
+    role: 'Member',
+  },
+  {
+    login: 'LunaticBaka9',
+    name: 'IceGoblinCoder',
+    url: 'https://github.com/LunaticBaka9',
+    blog: 'https://lunaticbaka9.github.io/LunaticBaka9/',
+    bio: 'Meow',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/67701681?v=4',
+    role: 'Member',
   },
 ];
 

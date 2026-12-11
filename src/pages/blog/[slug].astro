@@ -1,0 +1,147 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Comments from '../../components/Comments.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const date = post.data.date.toISOString().slice(0, 10);
+
+// 右侧正文里的二、三级标题组成左侧目录
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const hasToc = toc.length > 0;
+---
+
+<BaseLayout title={`${post.data.title} — OShinTeam`} description={post.data.description}>
+  <div
+    class={`mx-auto grid w-full grid-cols-1 gap-x-10 px-6 pt-14 pb-20 md:px-10 md:pt-20 ${
+      hasToc ? 'max-w-5xl md:grid-cols-[12rem_minmax(0,1fr)]' : 'max-w-3xl'
+    }`}
+  >
+    {
+      hasToc && (
+        <aside class="hidden md:block">
+          <nav aria-label="文章目录" class="sticky top-24">
+            <p class="text-xs tracking-[0.2em] text-neutral-400 uppercase">目录</p>
+            <ul class="mt-4 space-y-2.5 border-l border-neutral-200 pl-4">
+              {toc.map((heading) => (
+                <li>
+                  <a
+                    href={`#${heading.slug}`}
+                    data-toc-link
+                    class={`block text-sm leading-relaxed text-neutral-500 transition-colors duration-200 ease-out hover:text-neutral-900 aria-[current=true]:font-medium aria-[current=true]:text-neutral-900 ${
+                      heading.depth === 3 ? 'pl-3 text-xs' : ''
+                    }`}
+                  >
+                    {heading.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      )
+    }
+
+    <article class="min-w-0 max-w-3xl">
+      <a
+        href="/blog"
+        class="inline-flex items-center gap-1.5 text-sm text-neutral-400 transition-colors duration-200 ease-out hover:text-neutral-900"
+      >
+        <svg
+          class="size-3"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 2 4 6l5 4"></path>
+        </svg>
+        返回博客
+      </a>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-neutral-400">
+        <time class="tabular-nums" datetime={date}>{date}</time>
+        {post.data.category && <span>{post.data.category}</span>}
+        <span>{post.data.author ?? 'OShinTeam'}</span>
+      </div>
+
+      <h1 class="mt-4 text-3xl font-semibold tracking-tight text-neutral-900 sm:text-4xl">
+        {post.data.title}
+      </h1>
+
+      {
+        post.data.cover && (
+          <img
+            src={post.data.cover}
+            alt=""
+            class="mt-10 w-full rounded-2xl border border-neutral-200"
+          />
+        )
+      }
+
+      <div class="post-body mt-10">
+        <Content />
+      </div>
+
+      <Comments />
+    </article>
+  </div>
+</BaseLayout>
+
+<script>
+  // 目录跟随滚动高亮当前章节
+  (() => {
+    if (window.__oshinTocBound) return;
+    window.__oshinTocBound = true;
+
+    let observer: IntersectionObserver | undefined;
+
+    function setupToc() {
+      const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+      if (links.length === 0) return;
+
+      observer?.disconnect();
+
+      const headingToLink = new Map<Element, HTMLAnchorElement>();
+      links.forEach((link) => {
+        const id = decodeURIComponent(link.getAttribute('href')?.slice(1) ?? '');
+        const heading = id ? document.getElementById(id) : null;
+        if (heading) headingToLink.set(heading, link);
+      });
+
+      if (headingToLink.size === 0) return;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const link = headingToLink.get(entry.target);
+            if (!link) return;
+
+            links.forEach((item) => item.removeAttribute('aria-current'));
+            link.setAttribute('aria-current', 'true');
+          });
+        },
+        { rootMargin: '-88px 0px -70% 0px' },
+      );
+
+      headingToLink.forEach((_, heading) => observer?.observe(heading));
+    }
+
+    setupToc();
+    document.addEventListener('astro:page-load', setupToc);
+  })();
+</script>

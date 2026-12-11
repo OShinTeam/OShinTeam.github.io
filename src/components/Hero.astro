@@ -5,7 +5,7 @@ import { members, organization, totalStars } from '../data/organization';
 const stats = [
   { label: '公开仓库', value: String(organization.publicRepos) },
   { label: 'Stars', value: String(totalStars), live: true },
-  { label: '公开成员', value: String(members.length) },
+  { label: '成员数量', value: String(members.length) },
   { label: '始于', value: organization.createdAt.slice(0, 4) },
 ];
 
