@@ -181,7 +181,8 @@ const canonicalURL = new URL(canonicalPath, Astro.site ?? Astro.url);
 
         (async () => {
           mark.classList.add('is-visible'); // 字母错峰上浮
-          await wait(1300);
+          // 末位字母 1000ms 起、170ms 动画，再留 150ms 余量后才提示进入
+          await wait(1320);
 
           // 页面还没加载完：先显示波浪加载，最多等 10 秒
           if (document.readyState !== 'complete') {

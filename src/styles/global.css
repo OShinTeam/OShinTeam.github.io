@@ -152,35 +152,35 @@ html.intro-played .intro {
 }
 
 .intro-letter:nth-child(2) {
-  --d: 175ms;
+  --d: 125ms;
 }
 
 .intro-letter:nth-child(3) {
-  --d: 335ms;
+  --d: 250ms;
 }
 
 .intro-letter:nth-child(4) {
-  --d: 480ms;
+  --d: 375ms;
 }
 
 .intro-letter:nth-child(5) {
-  --d: 610ms;
+  --d: 500ms;
 }
 
 .intro-letter:nth-child(6) {
-  --d: 725ms;
+  --d: 625ms;
 }
 
 .intro-letter:nth-child(7) {
-  --d: 825ms;
+  --d: 750ms;
 }
 
 .intro-letter:nth-child(8) {
-  --d: 910ms;
+  --d: 875ms;
 }
 
 .intro-letter:nth-child(9) {
-  --d: 980ms;
+  --d: 1000ms;
 }
 
 @keyframes intro-letter-in {
@@ -211,8 +211,8 @@ html.intro-played .intro {
   opacity: 0;
   transform: scaleX(0.4);
   transition:
-    opacity 200ms ease 1080ms,
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1) 1080ms;
+    opacity 200ms ease 1100ms,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms;
 }
 
 .intro-mark.is-visible::after {
