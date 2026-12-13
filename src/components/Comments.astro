@@ -399,7 +399,7 @@ const reactionTypes = [
     const DISCUSSION_REACTIONS = `query ($id: ID!, $ids: [ID!]!) {
       node(id: $id) {
         ... on Discussion {
-          reactionCount
+          reactions { totalCount }
           reactionGroups { content viewerHasReacted users { totalCount } }
         }
       }
@@ -1023,7 +1023,11 @@ const reactionTypes = [
       if (last) params.set('last', String(last));
       if (after) params.set('after', after);
 
+      // 带上 token 让 giscus 用本人身份读取，viewerHasReacted 才是真实状态
+      const headers = {};
+      if (state.token) headers.Authorization = `Bearer ${state.token}`;
       const response = await fetch(`${state.cfg.proxy}/api/discussions?${params.toString()}`, {
+        headers,
         signal,
       });
       if (response.status === 404) return null;
@@ -1237,7 +1241,7 @@ const reactionTypes = [
         });
         return {
           reactions,
-          reactionCount: node.reactionCount || 0,
+          reactionCount: node.reactions ? node.reactions.totalCount : 0,
           commentStates,
         };
       } catch (error) {
