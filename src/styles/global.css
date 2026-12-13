@@ -542,3 +542,63 @@ html.intro-playing {
 .post-body hr {
   border-color: #e5e5e5;
 }
+
+/* 评论加载骨架：由评论区脚本动态插入，必须放在全局样式里 */
+.comments-skeleton {
+  background: linear-gradient(90deg, #f5f5f5 25%, #ececec 37%, #f5f5f5 63%);
+  background-size: 400% 100%;
+  animation: comments-shimmer 1.8s ease infinite;
+}
+
+@keyframes comments-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 评论正文：复用文章排版，但更紧凑一些 */
+.comment-body {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.comment-body > * + * {
+  margin-top: 0.95em;
+}
+
+/* 标题等块级元素自带上边距，出现在首行时不应再留空白 */
+.comment-body > :first-child {
+  margin-top: 0;
+}
+
+.comment-body h2 {
+  margin-top: 1.8em;
+  font-size: 1.1rem;
+}
+
+.comment-body h3 {
+  margin-top: 1.5em;
+  font-size: 1rem;
+}
+
+.comment-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.comment-body th,
+.comment-body td {
+  border: 1px solid #e5e5e5;
+  padding: 0.4rem 0.65rem;
+  text-align: left;
+}
+
+.comment-body th {
+  background-color: #fafafa;
+  font-weight: 600;
+  color: #171717;
+}
