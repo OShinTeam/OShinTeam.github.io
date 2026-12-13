@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import Section from '../../../../../components/Section.astro';
+import BlogArchive from '../../../../../components/BlogArchive.astro';
+import { getSection } from '../../../../../data/sections';
+import {
+  loadBlogIndex,
+  paginate,
+  getPageCount,
+  getFeaturedPosts,
+  BLOG_PAGE_SIZE,
+} from '../../../../../data/blog';
+
+export async function getStaticPaths() {
+  const { posts, categories } = await loadBlogIndex();
+
+  return categories.flatMap((category) => {
+    const count = posts.filter((post) => post.data.category === category).length;
+    const totalPages = Math.max(1, Math.ceil(count / BLOG_PAGE_SIZE));
+
+    return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => ({
+      params: { category, page: String(index + 2) },
+    }));
+  });
+}
+
+const { category = '', page = '2' } = Astro.params;
+const currentPage = Number(page);
+
+const section = getSection('/blog');
+const { posts, categories } = await loadBlogIndex();
+const categoryPosts = posts.filter((post) => post.data.category === category);
+---
+
+<BaseLayout
+  title={`${category} · ${section.label} · 第 ${currentPage} 页 — OShinTeam`}
+  description={`${section.label}：${section.description}。`}
+>
+  <Section section={section}>
+    <BlogArchive
+      posts={paginate(categoryPosts, currentPage)}
+      categories={categories}
+      currentPage={currentPage}
+      totalPages={getPageCount(categoryPosts.length)}
+      totalCount={categoryPosts.length}
+      activeCategory={category}
+      basePath={`/blog/category/${encodeURIComponent(category)}`}
+      featured={getFeaturedPosts(posts)}
+    />
+  </Section>
+</BaseLayout>

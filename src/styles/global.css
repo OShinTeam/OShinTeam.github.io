@@ -449,6 +449,25 @@ html.intro-playing {
   background-size: 18px 18px;
 }
 
+/* 分类较多时横向滚动：隐藏滚动条，保留底部细线 */
+.blog-filters {
+  scrollbar-width: none;
+}
+
+.blog-filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* 放不下时鼠标可按住拖动，避免 Windows 上隐藏滚动条后无法横向浏览 */
+.blog-filters[data-scrollable='true'] {
+  cursor: grab;
+}
+
+.blog-filters.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
 /* 博客正文：Markdown 构建时渲染出的 HTML 排版 */
 .post-body {
   color: #404040;

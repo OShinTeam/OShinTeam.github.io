@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Section from '../../../components/Section.astro';
+import BlogArchive from '../../../components/BlogArchive.astro';
+import { getSection } from '../../../data/sections';
+import { loadBlogIndex, paginate, getFeaturedPosts } from '../../../data/blog';
+
+export async function getStaticPaths() {
+  const { totalPages } = await loadBlogIndex();
+
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => ({
+    params: { page: String(index + 2) },
+  }));
+}
+
+const { page = '2' } = Astro.params;
+const currentPage = Number(page);
+
+const section = getSection('/blog');
+const { posts, categories, totalPages } = await loadBlogIndex();
+const pagePosts = paginate(posts, currentPage);
+---
+
+<BaseLayout
+  title={`${section.label} · 第 ${currentPage} 页 — OShinTeam`}
+  description={`${section.label}：${section.description}。`}
+>
+  <Section section={section}>
+    <BlogArchive
+      posts={pagePosts}
+      categories={categories}
+      currentPage={currentPage}
+      totalPages={totalPages}
+      totalCount={posts.length}
+      featured={getFeaturedPosts(posts)}
+    />
+  </Section>
+</BaseLayout>

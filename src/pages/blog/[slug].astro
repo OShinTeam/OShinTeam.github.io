@@ -16,6 +16,17 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const date = post.data.date.toISOString().slice(0, 10);
 
+// 与列表页同一排序：日期从新到旧，同日期按 slug 稳定排序
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id),
+);
+const currentIndex = posts.findIndex((item) => item.id === post.id);
+// 上一篇时间更早，下一篇时间更新
+const olderPost = currentIndex >= 0 ? posts[currentIndex + 1] : undefined;
+const newerPost = currentIndex > 0 ? posts[currentIndex - 1] : undefined;
+
+const formatDate = (value: Date) => value.toISOString().slice(0, 10);
+
 // 右侧正文里的二、三级标题组成左侧目录
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const hasToc = toc.length > 0;
@@ -95,6 +106,37 @@ const hasToc = toc.length > 0;
       <div class="post-body mt-10">
         <Content />
       </div>
+
+      <nav class="mt-16 grid gap-4 border-t border-neutral-200 pt-8 sm:grid-cols-2" aria-label="文章导航">
+        {olderPost ? (
+          <a
+            rel="prev"
+            href={`/blog/${olderPost.id}`}
+            class="group rounded-xl border border-neutral-200 p-4 transition-colors duration-200 ease-out hover:border-neutral-400"
+          >
+            <span class="text-xs text-neutral-400">上一篇 · {formatDate(olderPost.data.date)}</span>
+            <span class="mt-1.5 block text-sm font-medium text-neutral-900 transition-colors duration-200 ease-out group-hover:text-neutral-500">
+              {olderPost.data.title}
+            </span>
+          </a>
+        ) : (
+          <span class="hidden sm:block" aria-hidden="true"></span>
+        )}
+        {newerPost ? (
+          <a
+            rel="next"
+            href={`/blog/${newerPost.id}`}
+            class="group rounded-xl border border-neutral-200 p-4 transition-colors duration-200 ease-out hover:border-neutral-400 sm:text-right"
+          >
+            <span class="text-xs text-neutral-400">下一篇 · {formatDate(newerPost.data.date)}</span>
+            <span class="mt-1.5 block text-sm font-medium text-neutral-900 transition-colors duration-200 ease-out group-hover:text-neutral-500">
+              {newerPost.data.title}
+            </span>
+          </a>
+        ) : (
+          <span class="hidden sm:block" aria-hidden="true"></span>
+        )}
+      </nav>
 
       <Comments />
     </article>
