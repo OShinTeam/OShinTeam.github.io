@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="源站经隧道连接至边缘节点，并由边缘向全球网络扩散的示意图">
+  <rect width="800" height="450" fill="#f4f1ea" />
+
+  <!-- 源站：只保留出站连接 -->
+  <g fill="none" stroke="#1f1f1f" stroke-width="1.5" stroke-linecap="round">
+    <rect x="170" y="185" width="80" height="80" rx="10" />
+    <path d="M192 209h40M192 225h40M192 241h40" />
+    <!-- 隧道：虚线表示由源站主动建立 -->
+    <path d="M250 225h280" stroke-dasharray="5 7" />
+    <path d="M522 219l8 6-8 6" />
+  </g>
+
+  <!-- 边缘节点 -->
+  <circle cx="560" cy="225" r="26" fill="#dbe6ff" />
+  <circle cx="560" cy="225" r="11" fill="#2f5bff" />
+
+  <!-- 全球路由：由内向外扩散 -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M589 192a44 44 0 0 1 0 66" stroke="#1f1f1f" stroke-width="1.5" />
+    <path d="M614 169a78 78 0 0 1 0 112" stroke="#1f1f1f" stroke-width="1.5" opacity="0.4" />
+    <path d="M641 151a110 110 0 0 1 0 148" stroke="#2f5bff" stroke-width="1.5" />
+  </g>
+</svg>
