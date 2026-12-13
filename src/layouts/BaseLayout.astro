@@ -49,6 +49,44 @@ const canonicalURL = new URL(canonicalPath, Astro.site ?? Astro.url);
     </noscript>
   </head>
   <body class="bg-white font-sans text-neutral-900">
+    {/* 路由进度条的挂载点：transition:persist 保证 SPA 切换时进度条不中断 */}
+    <div id="route-progress" transition:persist aria-hidden="true"></div>
+
+    <script>
+      import '@bprogress/core/css';
+      import { BProgress } from '@bprogress/core';
+
+      // 路由切换进度条：导航开始时出现，页面加载完成后收尾（BProgress 负责平滑推进）
+      const routeProgressWindow = window as Window & { __oshinRouteProgressBound?: boolean };
+      if (!routeProgressWindow.__oshinRouteProgressBound) {
+        routeProgressWindow.__oshinRouteProgressBound = true;
+
+        BProgress.configure({
+          parent: '#route-progress',
+          showSpinner: false,
+          easing: 'linear',
+          speed: 200,
+          trickleSpeed: 200,
+          minimum: 0.08,
+        });
+
+        document.addEventListener('astro:before-preparation', (event) => {
+          // 只处理真正切换页面的导航；当前页的重复点击不显示进度条
+          try {
+            const to = event.to;
+            if (to.pathname === location.pathname && to.search === location.search) return;
+          } catch {
+            // 解析失败时按普通导航处理
+          }
+          BProgress.start();
+        });
+
+        document.addEventListener('astro:page-load', () => {
+          BProgress.done();
+        });
+      }
+    </script>
+
     {
       showIntro && (
         <div id="intro" class="intro" transition:persist aria-hidden="true">

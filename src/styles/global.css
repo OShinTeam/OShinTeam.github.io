@@ -349,6 +349,35 @@ html.intro-playing {
   overflow: hidden;
 }
 
+/*
+ * 站内路由切换：顶部加载进度条。
+ * 进度由 BProgress（NProgress 的现代维护版）驱动，
+ * 这里只负责挂载位置与品牌配色。
+ */
+#route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 2px;
+  pointer-events: none;
+}
+
+#route-progress.bprogress-custom-parent {
+  overflow: hidden;
+}
+
+#route-progress .bprogress .bar {
+  height: 2px;
+  background: linear-gradient(90deg, #2f5bff, #8aa2ff);
+}
+
+/* 去掉自带的右侧发光尾迹，保持极简的细线 */
+#route-progress .bprogress .peg {
+  display: none;
+}
+
 /* 站内页面切换：旧页面直接消失，只让新页面淡入 */
 :root::view-transition-old(root) {
   animation: none !important;
