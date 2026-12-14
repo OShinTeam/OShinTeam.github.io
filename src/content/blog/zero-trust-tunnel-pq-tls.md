@@ -1,7 +1,7 @@
 ---
 title: 零信任入口：Cloudflare Tunnel 与后量子 TLS 迁移
 date: 2026-12-13
-category: 架构
+category: 工程
 author: MoGuQAQ
 description: 为什么放弃公网入站端口、为什么公开业务仍然公开、为什么现在推进后量子迁移，以及我们如何界定对 Cloudflare 的信任。
 cover: /blog/cover-tunnel-pq.svg
