@@ -32,7 +32,11 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 const hasToc = toc.length > 0;
 ---
 
-<BaseLayout title={`${post.data.title} — OShinTeam`} description={post.data.description}>
+<BaseLayout
+  title={`${post.data.title} — OShinTeam`}
+  description={post.data.description}
+  image={post.data.cover}
+>
   <div
     class={`mx-auto grid w-full grid-cols-1 gap-x-10 px-6 pt-14 pb-20 md:px-10 md:pt-20 ${
       hasToc ? 'max-w-5xl md:grid-cols-[12rem_minmax(0,1fr)]' : 'max-w-3xl'

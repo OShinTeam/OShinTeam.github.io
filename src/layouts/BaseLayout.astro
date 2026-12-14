@@ -8,17 +8,21 @@ interface Props {
   title: string;
   description?: string;
   showIntro?: boolean;
+  image?: string;
 }
 
 const {
   title,
   description = 'OShinTeam 是一个专注于功能聚合、代码解耦的开源组织，致力于打造下一代桌面客户端程序范式。',
   showIntro = false,
+  image,
 } = Astro.props;
 
 // 扁平文件构建时 Astro.url.pathname 会带 .html，规范链接统一为不带后缀、不带结尾斜杠的站内地址
 const canonicalPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 const canonicalURL = new URL(canonicalPath, Astro.site ?? Astro.url);
+// og:image 必须是绝对地址，站内相对路径需要按站点域名补全
+const imageURL = image ? new URL(image, Astro.site ?? Astro.url) : undefined;
 ---
 
 <!doctype html>
@@ -38,6 +42,7 @@ const canonicalURL = new URL(canonicalPath, Astro.site ?? Astro.url);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    {imageURL && <meta property="og:image" content={imageURL} />}
     {/* 接管同源链接的跳转：真实路由地址，不整页刷新，页面之间平滑过渡 */}
     <ClientRouter />
     <noscript>
