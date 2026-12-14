@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" fill="none" role="img" aria-label="OShinTeam" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+<defs>
+<pattern id="banner-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+<circle cx="1" cy="1" r="1" fill="#171717" opacity="0.07"></circle>
+</pattern>
+<radialGradient id="banner-glow" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#2f5bff" stop-opacity="0.16"></stop>
+<stop offset="1" stop-color="#2f5bff" stop-opacity="0"></stop>
+</radialGradient>
+<linearGradient id="banner-line" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#2f5bff" stop-opacity="0"></stop>
+<stop offset="0.5" stop-color="#2f5bff" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#2f5bff" stop-opacity="0"></stop>
+</linearGradient>
+</defs><rect width="1200" height="480" fill="#f4f1ea"></rect>
+<rect width="1200" height="480" fill="url(#banner-dots)"></rect>
+<ellipse cx="600" cy="185" rx="470" ry="250" fill="url(#banner-glow)"></ellipse><g stroke="#1f1f1f" stroke-width="1.5" stroke-linecap="round">
+<path d="M0 380A100 100 0 0 1 100 480" opacity="0.45"></path>
+<path d="M0 340A140 140 0 0 1 140 480" opacity="0.3"></path>
+<path d="M0 300A180 180 0 0 1 180 480" stroke="#2f5bff" opacity="0.55"></path>
+<path d="M1200 380A100 100 0 0 0 1100 480" opacity="0.45"></path>
+<path d="M1200 340A140 140 0 0 0 1060 480" opacity="0.3"></path>
+<path d="M1200 300A180 180 0 0 0 1020 480" stroke="#2f5bff" opacity="0.55"></path>
+</g><g stroke="#1f1f1f" stroke-width="1.5" stroke-linejoin="round">
+<path d="M300 86Q300 118 332 118Q300 118 300 150Q300 118 268 118Q300 118 300 86Z"></path>
+<path d="M228 267Q228 285 246 285Q228 285 228 303Q228 285 210 285Q228 285 228 267Z"></path>
+<path d="M900 108Q900 136 928 136Q900 136 900 164Q900 136 872 136Q900 136 900 108Z"></path>
+<path d="M838 300Q838 318 856 318Q838 318 838 336Q838 318 820 318Q838 318 838 300Z" fill="#dbe6ff"></path>
+<path d="M1075 94Q1075 110 1091 110Q1075 110 1075 126Q1075 110 1059 110Q1075 110 1075 94Z"></path>
+<circle cx="190" cy="185" r="20" fill="#dbe6ff"></circle>
+<circle cx="1010" cy="205" r="26" opacity="0.5"></circle>
+<circle cx="150" cy="250" r="11"></circle>
+<circle cx="1080" cy="290" r="15" fill="#dbe6ff"></circle>
+</g>
+<g fill="#2f5bff">
+<path d="M372 280Q372 300 392 300Q372 300 372 320Q372 300 352 300Q372 300 372 280Z"></path>
+<path d="M980 274Q980 296 1002 296Q980 296 980 318Q980 296 958 296Q980 296 980 274Z"></path>
+</g><g transform="translate(600 185) scale(2.1) translate(-50 -50)">
+<path d="M71 95.38A50 50 0 1 0 29 95.38L42 67.23A19 19 0 1 1 58 67.23Z" fill="#2f5bff"></path>
+</g>
+<circle cx="600" cy="185" r="130" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="4 10" opacity="0.3"></circle><text
+x="600"
+y="416"
+text-anchor="middle"
+font-size="90"
+font-weight="600"
+letter-spacing="-2.4"
+fill="#1f1f1f"
+>
+OShinTeam
+</text>
+<rect x="400" y="444" width="400" height="1.5" fill="url(#banner-line)"></rect>
+</svg>
