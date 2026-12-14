@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /blog/category/
+
+Sitemap: https://oshin.team/sitemap-0.xml
