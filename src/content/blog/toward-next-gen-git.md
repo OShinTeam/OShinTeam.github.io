@@ -3,7 +3,7 @@ title: 向着下一代 Git 标准
 date: 2026-12-14
 category: 工程
 author: MoGuQAQ
-description: 我们将新仓库全部建立在 SHA-256 之上，并将基础设施提前迁到新标准，以便我们在 Git 3.0 落地时不必重建仓库。
+description: 我们将新仓库全部建立在 SHA-256 之上，并将基础设施提前迁移到新标准，以便我们在 Git 3.0 落地时不必重建仓库。
 cover: /blog/cover-git3.svg
 ---
 
